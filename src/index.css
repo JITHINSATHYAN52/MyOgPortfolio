@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background-color: #0a0a0f;
+  color: #f0f0f0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #0a0a0f; }
+::-webkit-scrollbar-thumb { background: #f97316; border-radius: 10px; }
+
+/* ===== KEYFRAMES ===== */
+@keyframes fillBar { from { width: 0%; } to { width: var(--w); } }
+@keyframes float1 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes float2 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+@keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+@keyframes scrollHint { 0%,100% { transform: translateY(0); opacity: 0.5; } 50% { transform: translateY(8px); opacity: 1; } }
+
+.anim-float1 { animation: float1 4s ease-in-out infinite; }
+.anim-float2 { animation: float2 5s ease-in-out infinite; }
+.anim-spin { animation: spinSlow 20s linear infinite; }
+.anim-spin-rev { animation: spinSlow 30s linear infinite reverse; }
+.anim-pulse { animation: pulseDot 2s ease-in-out infinite; }
+.anim-scroll { animation: scrollHint 2s ease-in-out infinite; }
+.skill-bar-fill { animation: fillBar 1.2s ease-out forwards; }
+
+/* ===== RESPONSIVE — NAVBAR ===== */
+.nav-desktop-links { display: none; }
+.nav-desktop-cta { display: none; }
+@media (min-width: 1024px) {
+  .nav-desktop-links { display: flex; }
+  .nav-desktop-cta { display: inline-flex; }
+  .nav-mobile-btn { display: none !important; }
+  .nav-mobile-menu { display: none !important; }
+}
+
+/* ===== RESPONSIVE — HERO ===== */
+.hero-layout { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+@media (min-width: 1024px) {
+  .hero-layout { flex-direction: row; gap: 64px; }
+  .hero-left { text-align: left; }
+  .hero-left .hero-btns { justify-content: flex-start; }
+  .hero-left .hero-contact { justify-content: flex-start; }
+  .hero-left .hero-socials { justify-content: flex-start; }
+}
+
+/* ===== RESPONSIVE — ABOUT ===== */
+.about-grid { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: start; }
+@media (min-width: 1024px) {
+  .about-grid { grid-template-columns: 1fr 1fr; gap: 80px; }
+}
+
+/* ===== RESPONSIVE — EXPERIENCE ===== */
+@media (min-width: 640px) {
+  .exp-header-row { flex-direction: row !important; align-items: center !important; }
+}
+
+/* ===== RESPONSIVE — SKILLS ===== */
+.skills-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 640px) {
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ===== RESPONSIVE — PROJECTS ===== */
+.projects-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 640px) {
+  .projects-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ===== RESPONSIVE — WHY HIRE ME ===== */
+.why-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 640px) {
+  .why-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1024px) {
+  .why-grid { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+/* ===== RESPONSIVE — CONTACT ===== */
+.contact-layout { display: grid; grid-template-columns: 1fr; gap: 32px; }
+@media (min-width: 1024px) {
+  .contact-layout { grid-template-columns: 2fr 3fr; }
+}
+.contact-form-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 640px) {
+  .contact-form-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ===== RESPONSIVE — FOOTER ===== */
+.footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+@media (min-width: 1024px) {
+  .footer-grid { grid-template-columns: 1.2fr 0.8fr 0.8fr 1fr; }
+}
+.footer-bottom { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+@media (min-width: 640px) {
+  .footer-bottom { flex-direction: row; justify-content: space-between; text-align: left; }
+}
+
+/* ===== RESPONSIVE — HERO CONTACT ===== */
+.hero-contact { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+@media (min-width: 640px) {
+  .hero-contact { flex-direction: row; gap: 20px; }
+}
+.hero-contact-sep { display: none; }
+@media (min-width: 640px) {
+  .hero-contact-sep { display: block; }
+}
